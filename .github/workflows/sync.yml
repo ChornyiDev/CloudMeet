@@ -28,12 +28,7 @@ jobs:
           git remote add upstream https://github.com/dennisklappe/CloudMeet.git || true
           git fetch upstream
 
-          # Merge upstream changes, accepting all upstream changes on conflict
-          git merge upstream/main --allow-unrelated-histories -X theirs -m "Sync with upstream CloudMeet" || {
-            echo "Merge conflict detected. Accepting all upstream changes..."
-            git checkout --theirs . || true
-            git add -A
-            git commit -m "Sync with upstream CloudMeet" || true
-          }
+          # Stop for manual review if upstream conflicts with local changes.
+          git merge upstream/main --allow-unrelated-histories -m "Sync with upstream CloudMeet"
 
           git push
